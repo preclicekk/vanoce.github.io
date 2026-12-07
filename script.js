@@ -16,7 +16,8 @@ const paragraphs = [
   'Ať Vám vánoční čas přinese zasloužený odpočinek, úsměv na tváři a chvíle, na které budete ráda vzpomínat.',
   'Do nového roku Vám přejeme především pevné zdraví, osobní štěstí, mnoho energie, inspirace a úspěchů v pracovním i osobním životě.',
   'Děkujeme za Vaše vedení, podporu a spolupráci.',
-  'S úctou a přáním krásných Vánoc a šťastného nového roku.'
+  'S úctou a přáním krásných Vánoc a šťastného nového roku.',
+  'Přeje Jan Ptáček\n9. třída'
 ];
 
 function createStars() {
@@ -69,8 +70,8 @@ function resizeSnow() {
   const count = Math.min(150, Math.floor(innerWidth * innerHeight / 9000));
   flakes = Array.from({length:count}, () => ({
     x:Math.random()*innerWidth, y:Math.random()*innerHeight,
-    r:Math.random()*2.3+.5, speed:Math.random()*.65+.25,
-    drift:Math.random()*0.45-.225, alpha:Math.random()*.65+.25
+    r:Math.random()*2.3+.5, speed:Math.random()*0.65+.25,
+    drift:Math.random()*0.45-.225, alpha:Math.random()*0.65+.25
   }));
 }
 
@@ -125,7 +126,6 @@ function startMusic() {
     osc.connect(gain); gain.connect(reverb); osc.start(time); osc.stop(time+.5);
   });
 
-  const loopStart=audioContext.currentTime;
   const bellInterval=setInterval(() => {
     if (!isPlaying) { clearInterval(bellInterval); return; }
     const time=audioContext.currentTime;
@@ -137,7 +137,7 @@ function startMusic() {
     });
   }, 4200);
 
-  musicNodes=[master,reverb,bellInterval,loopStart];
+  musicNodes=[master,reverb,bellInterval];
   isPlaying=true;
   soundButton.setAttribute('aria-pressed','true');
   soundButton.textContent='🔕 Vypnout vánoční hudbu';
@@ -185,7 +185,16 @@ function openWish() {
   revealTimers.push(setTimeout(() => treeWrap.classList.add('illuminated'), 700));
   paragraphs.forEach((text,index) => {
     revealTimers.push(setTimeout(() => {
-      const p=document.createElement('p'); p.textContent=text; wishText.appendChild(p); p.classList.add('revealed');
+      const p=document.createElement('p');
+      p.textContent=text;
+      p.style.whiteSpace = index === paragraphs.length - 1 ? 'pre-line' : 'normal';
+      if (index === paragraphs.length - 1) {
+        p.style.marginTop = '28px';
+        p.style.textAlign = 'right';
+        p.style.fontWeight = '600';
+      }
+      wishText.appendChild(p);
+      p.classList.add('revealed');
       p.scrollIntoView({block:'nearest',behavior:'smooth'});
     }, 1700+index*1100));
   });
