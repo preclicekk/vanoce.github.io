@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152f">
+  <title>Vánoční přání pro paní ředitelku</title>
+  <meta name="description" content="Vánoční pohádka připravená pro paní ředitelku">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="scene">
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Malá zimní pohádka</p>
+      <h1 id="intro-title">Vánoční kouzlo právě začíná…</h1>
+      <button class="primary-button" id="openWish" type="button">
+        <span>✨</span> Otevřít vánoční přání
+      </button>
+      <button class="sound-button" id="soundButton" type="button" aria-pressed="false">
+        🔔 Zapnout vánoční hudbu
+      </button>
+    </section>
+
+    <section class="experience" id="experience" aria-live="polite" aria-hidden="true">
+      <div class="tree-wrap" id="treeWrap" aria-label="Zasněžený vánoční stromek">
+        <div class="star-top" aria-hidden="true">✦</div>
+        <div class="tree-glow"></div>
+        <div class="tree" aria-hidden="true">
+          <div class="tree-tier tier-top"></div>
+          <div class="tree-tier tier-mid"></div>
+          <div class="tree-tier tier-low"></div>
+          <div class="trunk"></div>
+          <div class="garland garland-1"></div>
+          <div class="garland garland-2"></div>
+          <div class="garland garland-3"></div>
+          <div class="ornaments" id="ornaments"></div>
+        </div>
+        <div class="gifts" aria-hidden="true">
+          <div class="gift gift-red"><i></i></div>
+          <div class="gift gift-gold"><i></i></div>
+          <div class="gift gift-blue"><i></i></div>
+        </div>
+      </div>
+
+      <article class="letter" id="letter">
+        <div class="letter-flourish" aria-hidden="true">❄</div>
+        <div id="wishText"></div>
+      </article>
+    </section>
+
+    <div class="grand-finale" id="grandFinale" aria-live="polite">
+      <div class="sparkles" aria-hidden="true"></div>
+      <p>Krásné Vánoce a šťastný nový rok!</p>
+    </div>
+
+    <nav class="actions" id="actions" aria-label="Možnosti pohlednice">
+      <button id="restartButton" type="button" title="Přehrát přání">↻ Znovu spustit</button>
+      <button id="shareButton" type="button" title="Sdílet odkaz">↗ Sdílet odkaz</button>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
